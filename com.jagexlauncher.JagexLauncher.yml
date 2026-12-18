@@ -97,14 +97,14 @@ modules:
       - cp -r wine-staging/share/* /app/share/
     sources:
       - type: file
-        url: https://github.com/Kron4ek/Wine-Builds/releases/download/10.18/wine-10.18-staging-amd64.tar.xz
+        url: https://github.com/Kron4ek/Wine-Builds/releases/download/11.23/wine-11.23-staging-amd64.tar.xz
         dest-filename: wine-staging.tar.xz
-        sha256: 466d24aa919892186fa40c374452dad549092a023fd9ab2efe0c7bfea4b23713
+        sha256: bb412017e246bd2376849645d195557faa8e93faf99e57b1d7a2a1156df04771
         x-checker-data:
           type: json
-          url: https://api.github.com/repos/Kron4ek/Wine-Builds/releases/latest
-          version-query: .tag_name
-          url-query: .assets[] | select(.name=="wine-" + $version + "-staging-amd64.tar.xz")
+          url: https://api.github.com/repos/Kron4ek/Wine-Builds/releases
+          version-query: first(.[] | select(.tag_name | test("^[0-9]+[.][0-9]+$")) | select(any(.assets[]; .name | test("^wine-[0-9]+[.][0-9]+-staging-amd64[.]tar[.]xz$")))) | .tag_name
+          url-query: .[] | select(.tag_name == $version) | .assets[] | select(.name=="wine-" + $version + "-staging-amd64.tar.xz")
             | .browser_download_url
   - name: runelite-jar
     buildsystem: simple
@@ -114,8 +114,8 @@ modules:
     sources:
       - type: file
         dest-filename: RuneLite.jar
-        url: https://github.com/runelite/launcher/releases/download/2.7.6/RuneLite.jar
-        sha256: 4621843952a4fe3365280d0f0cc1aff360b4eeabf47673c983001c8b62906e33
+        url: https://github.com/runelite/launcher/releases/download/2.8.1/RuneLite.jar
+        sha256: 7aaf05b15278f4ce30114666798a061b8ca034287635028c8287fd7d8444d390
         x-checker-data:
           type: json
           url: https://api.github.com/repos/runelite/launcher/releases
